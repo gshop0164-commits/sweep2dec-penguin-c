@@ -39,6 +39,11 @@ if (size < 1 || size > 199) {
 if (SALES_LINE.trim() === '' || SALES_LINE.includes('\n')) {
   abort('pitch must be a single non-blank line');
 }
+// The gate counts every character, so a padded line would hand the judge
+// whitespace as part of the entry: refuse leading or trailing padding.
+if (SALES_LINE !== SALES_LINE.trim()) {
+  abort('pitch must not start or end with whitespace');
+}
 
 const destination = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const filePath = join(destination, 'entry.txt');
